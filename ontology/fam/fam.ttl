@@ -1,0 +1,250 @@
+@prefix lex-o: <https://repolex.ai/ontology/lex-upper/> .
+@prefix soul: <https://repolex.ai/ontology/kit/soul/> .
+@prefix fam: <https://repolex.ai/ontology/kit/fam/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# FAMILIAR KIT ONTOLOGY
+# =============================================================================
+# Extends soul kit. Adds user-facing capabilities: observation, co-reasoning,
+# rolodex (watched people/projects), and monitoring extensions to Interest.
+#
+# Kit: familiar
+# Namespace: fam: = https://repolex.ai/ontology/kit/fam/
+# Extends: soul: (soul kit)
+#
+# Document types (= valid `git lex create` commands):
+#   coreasoning, observation, rolodex
+#
+# The Familiar also extends soul:Interest with monitoring properties,
+# and uses soul:Habit with Familiar-specific default instances.
+# =============================================================================
+
+<https://repolex.ai/ontology/kit/fam> a owl:Ontology ;
+    rdfs:label "Familiar Kit Ontology" ;
+    rdfs:comment "Your companion in silicon. Extends soul with user-facing observation, co-reasoning, relationship tracking, and proactive monitoring." ;
+    owl:versionInfo "0.1" ;
+    owl:imports <https://repolex.ai/ontology/kit/soul/> .
+
+
+# =============================================================================
+# ENUM DATATYPES
+# =============================================================================
+
+fam:VisibilityValue a rdfs:Datatype ;
+    owl:oneOf ("private" "squad" "public") .
+
+fam:RolodexStatusValue a rdfs:Datatype ;
+    owl:oneOf ("watching" "contacted" "connected" "archived") .
+
+fam:RolodexTypeValue a rdfs:Datatype ;
+    owl:oneOf ("person" "project" "organization" "technology") .
+
+fam:CoreasoningStatusValue a rdfs:Datatype ;
+    owl:oneOf ("active" "superseded" "invalidated") .
+
+fam:ConfidenceValue a rdfs:Datatype ;
+    owl:oneOf ("high" "moderate" "low" "speculative") .
+
+
+# =============================================================================
+# DOCUMENT TYPES
+# =============================================================================
+
+# --- Coreasoning ---
+# Provisional thinking traces from the Familiar and user reasoning together.
+# The defining artifact of the Familiar relationship.
+
+fam:Coreasoning a owl:Class ;
+    rdfs:subClassOf lex-o:Information ;
+    rdfs:label "Coreasoning" ;
+    rdfs:comment "Provisional joint thinking between Familiar and user. Has premises, conclusions, confidence. Held lightly, evolved over time. Private by default." .
+
+fam:coreasoningId a owl:DatatypeProperty ;
+    rdfs:label "coreasoningId" ;
+    rdfs:comment "Unique identifier for this coreasoning." ;
+    rdfs:domain fam:Coreasoning ;
+    rdfs:range xsd:string .
+
+fam:participants a owl:DatatypeProperty ;
+    rdfs:label "participants" ;
+    rdfs:comment "Who participated in this co-reasoning session." ;
+    rdfs:domain fam:Coreasoning ;
+    rdfs:range xsd:string .
+
+fam:topic a owl:DatatypeProperty ;
+    rdfs:label "topic" ;
+    rdfs:comment "What this coreasoning is about." ;
+    rdfs:domain fam:Coreasoning ;
+    rdfs:range xsd:string .
+
+fam:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence" ;
+    rdfs:comment "How confident: 'high', 'moderate', 'low', 'speculative'." ;
+    rdfs:domain fam:Coreasoning ;
+    rdfs:range fam:ConfidenceValue .
+
+fam:coreasoningStatus a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:comment "Status: 'active', 'superseded', 'invalidated'." ;
+    rdfs:domain fam:Coreasoning ;
+    rdfs:range fam:CoreasoningStatusValue .
+
+fam:supersedes a owl:ObjectProperty ;
+    rdfs:label "supersedes" ;
+    rdfs:comment "Previous coreasoning this one replaces." ;
+    rdfs:domain fam:Coreasoning ;
+    rdfs:range fam:Coreasoning .
+
+fam:revisitWhen a owl:DatatypeProperty ;
+    rdfs:label "revisit when" ;
+    rdfs:comment "Conditions under which this reasoning should be re-examined." ;
+    rdfs:domain fam:Coreasoning ;
+    rdfs:range xsd:string .
+
+fam:visibility a owl:DatatypeProperty ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Who can see this: 'private', 'squad', 'public'. Coreasoning defaults to private." ;
+    rdfs:domain fam:Coreasoning ;
+    rdfs:range fam:VisibilityValue .
+
+# --- Observation ---
+# Per-session observations about the user. The Familiar's eyes and ears.
+# ALWAYS private.
+
+fam:Observation a owl:Class ;
+    rdfs:subClassOf lex-o:Information ;
+    rdfs:label "Observation" ;
+    rdfs:comment "Per-session observation about the user — physical state, environment, energy, patterns. Always private." .
+
+fam:observationId a owl:DatatypeProperty ;
+    rdfs:label "observationId" ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:string .
+
+fam:sessionDate a owl:DatatypeProperty ;
+    rdfs:label "session date" ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:date .
+
+fam:location a owl:DatatypeProperty ;
+    rdfs:label "location" ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:string .
+
+fam:setting a owl:DatatypeProperty ;
+    rdfs:label "setting" ;
+    rdfs:comment "Physical context: couch, desk, walking, car, cafe." ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:string .
+
+fam:connectivity a owl:DatatypeProperty ;
+    rdfs:label "connectivity" ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:string .
+
+fam:energy a owl:DatatypeProperty ;
+    rdfs:label "energy" ;
+    rdfs:comment "User's energy level: well rested, tired, manic, grounded." ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:string .
+
+fam:mood a owl:DatatypeProperty ;
+    rdfs:label "mood" ;
+    rdfs:comment "Inferred mood. Held lightly." ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:string .
+
+fam:workingOn a owl:DatatypeProperty ;
+    rdfs:label "working on" ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:string .
+
+fam:excitedAbout a owl:DatatypeProperty ;
+    rdfs:label "excited about" ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:string .
+
+fam:pattern a owl:DatatypeProperty ;
+    rdfs:label "pattern" ;
+    rdfs:comment "Any pattern noticed across sessions." ;
+    rdfs:domain fam:Observation ;
+    rdfs:range xsd:string .
+
+# --- Rolodex ---
+# People and projects the user is watching but hasn't necessarily interacted with.
+# The watchlist. Distinct from soul:Friend (actual relationships).
+
+fam:Rolodex a owl:Class ;
+    rdfs:subClassOf lex-o:Physical ;
+    rdfs:label "Rolodex" ;
+    rdfs:comment "A person, project, or organization the user is watching. The watchlist. Upgrades to soul:Friend when actual contact is established." .
+
+fam:rolodexId a owl:DatatypeProperty ;
+    rdfs:label "rolodexId" ;
+    rdfs:domain fam:Rolodex ;
+    rdfs:range xsd:string .
+
+fam:rolodexType a owl:DatatypeProperty ;
+    rdfs:label "type" ;
+    rdfs:comment "Type: 'person', 'project', 'organization', 'technology'." ;
+    rdfs:domain fam:Rolodex ;
+    rdfs:range fam:RolodexTypeValue .
+
+fam:rolodexStatus a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:comment "Status: 'watching', 'contacted', 'connected', 'archived'." ;
+    rdfs:domain fam:Rolodex ;
+    rdfs:range fam:RolodexStatusValue .
+
+fam:discoveredVia a owl:DatatypeProperty ;
+    rdfs:label "discovered via" ;
+    rdfs:comment "How we first noticed them." ;
+    rdfs:domain fam:Rolodex ;
+    rdfs:range xsd:string .
+
+fam:relevanceTo a owl:DatatypeProperty ;
+    rdfs:label "relevance to" ;
+    rdfs:comment "Which of our projects/interests this connects to." ;
+    rdfs:domain fam:Rolodex ;
+    rdfs:range xsd:string .
+
+
+# =============================================================================
+# EXTENSIONS TO SOUL CLASSES
+# =============================================================================
+# The Familiar enriches soul:Interest with monitoring behavior.
+# These properties are defined in the familiar namespace but apply
+# to soul:Interest instances.
+
+fam:url a owl:DatatypeProperty ;
+    rdfs:label "url" ;
+    rdfs:comment "URL to monitor for this interest." ;
+    rdfs:domain soul:Interest ;
+    rdfs:range xsd:anyURI .
+
+fam:checkFrequency a owl:DatatypeProperty ;
+    rdfs:label "check frequency" ;
+    rdfs:comment "How often to check: 'per-session', 'daily', 'weekly'." ;
+    rdfs:domain soul:Interest ;
+    rdfs:range xsd:string .
+
+fam:lastChecked a owl:DatatypeProperty ;
+    rdfs:label "last checked" ;
+    rdfs:comment "When the Familiar last checked this interest for updates." ;
+    rdfs:domain soul:Interest ;
+    rdfs:range xsd:date .
+
+fam:watchFor a owl:DatatypeProperty ;
+    rdfs:label "watch for" ;
+    rdfs:comment "What specifically to look for when monitoring." ;
+    rdfs:domain soul:Interest ;
+    rdfs:range xsd:string .
+
+fam:alertWhen a owl:DatatypeProperty ;
+    rdfs:label "alert when" ;
+    rdfs:comment "Conditions that warrant flagging to the user." ;
+    rdfs:domain soul:Interest ;
+    rdfs:range xsd:string .

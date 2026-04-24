@@ -1,0 +1,17 @@
+# git-lex kit configuration
+# Familiar kit — extends Soul. Your companion, your exocortex, your eyes and ears.
+
+name: familiar
+
+# Folder installation — create class folders from the ontology.
+install folders: true
+folder base: Familiar
+folder ontology: familiar.ttl
+
+# This kit extends soul — soul kit must be installed first.
+extends: soul
+
+# Initialization prompts
+init_prompts:
+  - agent_name
+  - user_name
