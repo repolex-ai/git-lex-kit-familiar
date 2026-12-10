@@ -1,3 +1,5 @@
+> **Archived.** This kit was an early experiment and is not maintained. It does not install with current git-lex. The kits in use are [git-lex-kit-soul](https://github.com/repolex-ai/git-lex-kit-soul) and [git-lex-kit-copia](https://github.com/repolex-ai/git-lex-kit-copia).
+
 # git-lex-kit-familiar
 
 Your companion in silicon. A kit that extends [soul](https://github.com/repolex-ai/git-lex-kit-soul) with user-facing observation, co-reasoning, relationship tracking, and proactive monitoring.
@@ -32,3 +34,4 @@ git lex init --kit familiar
 ## Privacy
 
 Observations are always private. Coreasonings default to private. The Familiar holds intimate context about its user that should never leave the local machine.
+
